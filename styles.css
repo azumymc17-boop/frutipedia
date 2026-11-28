@@ -1,0 +1,213 @@
+/* Variables de color y tipografía */
+:root {
+    --brand-primary: #15803d;
+    --brand-primary-light: #22c55e;
+    --brand-soft: #f0fdf4;
+    --citrus-accent: #f97316;
+    --citrus-dark: #ea580c;
+    --bg-cream: #fafaf9;
+    --text-dark: #1e293b;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--brand-primary);
+    border-radius: 50px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #166534;
+}
+
+/* Navbar con efecto cristal */
+.navbar-custom {
+    background-color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.brand-logo-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand-primary), var(--citrus-accent));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+    transition: transform 0.25s ease;
+}
+
+.navbar-brand:hover .brand-logo-box {
+    transform: rotate(-6deg) scale(1.06);
+}
+
+.brand-title {
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--brand-primary), var(--citrus-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Sección Hero */
+.hero-section {
+    background: radial-gradient(circle at top right, #ffedd5 0%, transparent 45%),
+                radial-gradient(circle at bottom left, #dcfce7 0%, #ffffff 60%);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.badge-botanical {
+    background-color: var(--brand-soft);
+    color: var(--brand-primary);
+    border: 1px solid #bbf7d0;
+    font-weight: 600;
+}
+
+.hero-gradient-text {
+    background: linear-gradient(90deg, var(--brand-primary), var(--citrus-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Botones personalizados */
+.btn-brand {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #fff;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.btn-brand:hover {
+    background-color: #166534;
+    border-color: #166534;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(21, 128, 61, 0.28);
+}
+
+.btn-citrus {
+    background-color: var(--citrus-accent);
+    border-color: var(--citrus-accent);
+    color: #fff;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+.btn-citrus:hover {
+    background-color: var(--citrus-dark);
+    border-color: var(--citrus-dark);
+    color: #fff;
+}
+
+/* Tarjetas interactivas */
+.fruit-card,
+.hero-mini-card,
+.benefit-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 1.25rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.fruit-card:hover,
+.hero-mini-card:hover,
+.benefit-card:hover {
+    transform: translateY(-5px);
+    border-color: #86efac;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08) !important;
+}
+
+.fruit-icon-box {
+    width: 64px;
+    height: 64px;
+    border-radius: 1rem;
+    background-color: var(--brand-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.1rem;
+}
+
+.protein-pill {
+    background-color: #dcfce7;
+    color: #166534;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Filtros */
+.filter-btn.active {
+    background-color: var(--brand-primary) !important;
+    border-color: var(--brand-primary) !important;
+    color: #ffffff !important;
+}
+
+/* Banner de Suscripción */
+.newsletter-box {
+    background: linear-gradient(135deg, #14532d 0%, #15803d 60%, #166534 100%);
+    border-radius: 1.75rem;
+}
+
+/* Avatares Expertos */
+.avatar-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+/* Footer */
+.footer-dark {
+    background-color: #0f172a;
+    color: #94a3b8;
+}
+
+.footer-dark a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-dark a:hover {
+    color: #ffffff;
+}
+
+.social-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #1e293b;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease;
+}
+
+.social-circle:hover {
+    background-color: var(--brand-primary);
+}

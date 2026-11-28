@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrutiPedia - Nutrición, Proteínas y Cultivo de Frutas</title>
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Font Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Hoja de estilos CSS personalizada -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ==========================================
+         A. CABECERA Y NAVEGACIÓN PRINCIPAL
+         ========================================== -->
+    <header class="sticky-top navbar-custom shadow-sm">
+        <nav class="navbar navbar-expand-lg py-3">
+            <div class="container">
+                <!-- Logotipo -->
+                <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio">
+                    <span class="brand-logo-box">🍎</span>
+                    <span class="fs-4 brand-title">
+                        FrutiPedia<span class="badge bg-warning text-dark ms-1 align-top" style="font-size: 0.65rem;">PRO</span>
+                    </span>
+                </a>
+
+                <!-- Botón Hamburguesa Móvil (Bootstrap nativo) -->
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Enlaces y Buscador -->
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0 fw-semibold gap-lg-3">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo de Frutas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#beneficios">Beneficios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#testimonios">Nutricionistas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                    </ul>
+
+                    <form class="d-flex" role="search" onsubmit="event.preventDefault()">
+                        <input type="search" id="quickSearchInput" onkeyup="filterFruits()" class="form-control rounded-pill bg-light border-0 px-4" placeholder="🔍 Buscar fruta o nutriente...">
+                    </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        <!-- ==========================================
+             B. SECCIÓN PRINCIPAL / HERO
+             ========================================== -->
+        <section id="inicio" class="hero-section py-5 py-lg-6">
+            <div class="container py-4">
+                <div class="row align-items-center g-5">
+                    
+                    <!-- Columna Textos -->
+                    <div class="col-lg-6 text-center text-lg-start">
+                        <span class="badge rounded-pill badge-botanical px-3 py-2 mb-3">
+                            🌿 La Enciclopedia Botánica y Nutricional más Completa
+                        </span>
+                        <h1 class="display-4 fw-bolder text-dark lh-sm mb-3">
+                            Descubre el Poder de las Frutas: <span class="hero-gradient-text">Nutrición, Proteínas y Cultivo</span>
+                        </h1>
+                        <p class="lead text-secondary mb-4">
+                            Explora perfiles biológicos detallados, valor proteico, dosis diaria recomendada y aprende la guía paso a paso para reproducir tus frutas favoritas en tu huerto urbano.
+                        </p>
+
+                        <!-- Botones CTA -->
+                        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start mb-5">
+                            <a href="#catalogo" class="btn btn-brand btn-lg rounded-4 px-4 py-3 shadow">
+                                🥑 Explorar Frutas
+                            </a>
+                            <a href="#beneficios" class="btn btn-outline-success btn-lg rounded-4 px-4 py-3 fw-semibold">
+                                🌱 Aprender a Plantar
+                            </a>
+                        </div>
+
+                        <!-- Estadísticas -->
+                        <div class="row border-top pt-4 text-center text-lg-start">
+                            <div class="col-4">
+                                <small class="text-muted d-block">Información Científica</small>
+                                <span class="h3 fw-bold text-dark">100%</span>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted d-block">Fichas de Cultivo</small>
+                                <span class="h3 fw-bold text-dark">+50</span>
+                            </div>
+                            <div class="col-4">
+                                <small class="text-muted d-block">Proteínas y Calorías</small>
+                                <span class="h3 fw-bold text-dark">Macros</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Tarjetas Destacadas -->
+                    <div class="col-lg-6">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="card hero-mini-card bg-white p-3 shadow-sm mb-3">
+                                    <span class="display-5 mb-2">🥑</span>
+                                    <h3 class="h5 fw-bold mb-1">Aguacate</h3>
+                                    <p class="small text-success fw-semibold mb-0">2.0g Proteína / 100g</p>
+                                </div>
+                                <div class="card hero-mini-card bg-white p-3 shadow-sm">
+                                    <span class="display-5 mb-2">🍌</span>
+                                    <h3 class="h5 fw-bold mb-1">Plátano</h3>
+                                    <p class="small text-warning fw-semibold mb-0">Alto en Potasio</p>
+                                </div>
+                            </div>
+                            <div class="col-6 mt-4">
+                                <div class="card hero-mini-card bg-white p-3 shadow-sm mb-3">
+                                    <span class="display-5 mb-2">🫐</span>
+                                    <h3 class="h5 fw-bold mb-1">Arándanos</h3>
+                                    <p class="small text-primary fw-semibold mb-0">Super Antioxidante</p>
+                                </div>
+                                <div class="card hero-mini-card bg-white p-3 shadow-sm">
+                                    <span class="display-5 mb-2">🍓</span>
+                                    <h3 class="h5 fw-bold mb-1">Fresa</h3>
+                                    <p class="small text-danger fw-semibold mb-0">Vitamina C Pura</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             C. CATÁLOGO DE FRUTAS
+             ========================================== -->
+        <section id="catalogo" class="py-5">
+            <div class="container py-3">
+                <div class="text-center mx-auto mb-5" style="max-width: 720px;">
+                    <h2 class="display-6 fw-bolder text-dark">Catálogo Enciclopédico de Frutas</h2>
+                    <p class="text-secondary mt-2">
+                        Selecciona cualquier fruta para desplegar su ficha botánica completa, tabla de proteínas, beneficios de salud y guía de reproducción paso a paso.
+                    </p>
+
+                    <!-- Filtros Interactivos -->
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+                        <button onclick="filterCategory('all', this)" class="btn btn-outline-success rounded-pill px-4 fw-semibold filter-btn active">Todas</button>
+                        <button onclick="filterCategory('alta-proteina', this)" class="btn btn-outline-success rounded-pill px-4 fw-semibold filter-btn">💪 Alta en Proteína</button>
+                        <button onclick="filterCategory('facil-cultivo', this)" class="btn btn-outline-success rounded-pill px-4 fw-semibold filter-btn">🌱 Fácil Cultivo</button>
+                        <button onclick="filterCategory('citricos', this)" class="btn btn-outline-success rounded-pill px-4 fw-semibold filter-btn">🍊 Cítricos</button>
+                    </div>
+                </div>
+
+                <!-- Grilla Dinámica -->
+                <div id="fruitsGrid" class="row g-4">
+                    <!-- Contenido dinámico con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             D. BENEFICIOS Y CARACTERÍSTICAS
+             ========================================== -->
+        <section id="beneficios" class="py-5 bg-white border-top border-bottom">
+            <div class="container py-3">
+                <div class="text-center mb-5">
+                    <span class="text-success fw-bold text-uppercase small">¿Por qué incorporar más frutas?</span>
+                    <h2 class="display-6 fw-bolder text-dark mt-1">Beneficios Biológicos y Nutricionales</h2>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card benefit-card h-100 p-4 bg-light border-0 shadow-sm">
+                            <div class="fs-2 mb-3">💪</div>
+                            <h3 class="h5 fw-bold text-dark">Aporte Proteico Vegetal</h3>
+                            <p class="text-secondary small mb-0">
+                                Frutas como la Guayaba, Aguacate y Coco aportan aminoácidos esenciales necesarios para la reparación muscular y síntesis celular en dietas basadas en plantas.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card benefit-card h-100 p-4 bg-light border-0 shadow-sm">
+                            <div class="fs-2 mb-3">🛡️</div>
+                            <h3 class="h5 fw-bold text-dark">Protección Antioxidante</h3>
+                            <p class="text-secondary small mb-0">
+                                Los flavonoides y vitaminas ayudan a combatir los radicales libres, protegiendo las células del envejecimiento prematuro y optimizando el sistema inmune.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card benefit-card h-100 p-4 bg-light border-0 shadow-sm">
+                            <div class="fs-2 mb-3">🌱</div>
+                            <h3 class="h5 fw-bold text-dark">Sostenibilidad y Autocultivo</h3>
+                            <p class="text-secondary small mb-0">
+                                Aprender a germinar las semillas de tus frutos reduce la huella de carbono, fomenta la soberanía alimentaria y garantiza alimentos libres de pesticidas sintéticos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             E. TESTIMONIOS Y EXPERTOS
+             ========================================== -->
+        <section id="testimonios" class="py-5">
+            <div class="container py-3">
+                <div class="text-center mb-5">
+                    <h2 class="display-6 fw-bolder text-dark">Opinión de Expertos</h2>
+                    <p class="text-secondary">Nutricionistas y botánicos evalúan el impacto del consumo diario y el cultivo urbano.</p>
+                </div>
+
+                <div class="row g-4 justify-content-center">
+                    <div class="col-md-5">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <span class="avatar-circle bg-success">DR</span>
+                                <div>
+                                    <h3 class="h6 fw-bold mb-0">Dra. Valeria Gómez</h3>
+                                    <small class="text-success fw-semibold">Especialista en Nutrición Deportiva</small>
+                                </div>
+                            </div>
+                            <blockquote class="blockquote mb-0 fs-6 fst-italic text-secondary">
+                                "Muchos pacientes ignoran el aporte proteico y micro-nutricional de frutas como la guayaba o el plátano. FrutiPedia es una guía indispensable para entender la sinergia entre calorías y nutrientes."
+                            </blockquote>
+                        </div>
+                    </div>
+
+                    <div class="col-md-5">
+                        <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <span class="avatar-circle bg-warning text-dark">MC</span>
+                                <div>
+                                    <h3 class="h6 fw-bold mb-0">Ing. Mateo Castro</h3>
+                                    <small class="text-warning-emphasis fw-semibold">Agrónomo & Cultivador Urbano</small>
+                                </div>
+                            </div>
+                            <blockquote class="blockquote mb-0 fs-6 fst-italic text-secondary">
+                                "Las explicaciones para germinar desde la semilla son impecables. Permite a cualquier persona transformar desechos de cocina en huertos productivos en poco tiempo."
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             F. SUSCRIPCIÓN Y CONTACTO
+             ========================================== -->
+        <section id="contacto" class="py-5 bg-white border-top">
+            <div class="container">
+                <div class="newsletter-box p-4 p-md-5 text-white text-center mx-auto shadow-lg" style="max-width: 720px;">
+                    <h2 class="h2 fw-bolder mb-3">¿Quieres aprender más sobre botánica?</h2>
+                    <p class="text-white-50 mb-4">
+                        Suscríbete a nuestro boletín mensual y recibe guías de cultivo por temporada, tablas nutricionales y trucos de germinación en casa.
+                    </p>
+
+                    <form onsubmit="handleFormSubmit(event)" class="row g-2 justify-content-center">
+                        <div class="col-sm-8">
+                            <input type="email" required class="form-control form-control-lg rounded-3 border-0" placeholder="Tu correo electrónico...">
+                        </div>
+                        <div class="col-sm-4 d-grid">
+                            <button type="submit" class="btn btn-citrus btn-lg rounded-3">Suscribirme</button>
+                        </div>
+                    </form>
+                    <p id="formFeedback" class="small text-warning mt-3 mb-0 d-none">
+                        ¡Gracias por suscribirte! Te hemos enviado la guía de bienvenida.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         MODAL BOOTSTRAP PARA DETALLES DE FRUTA
+         ========================================== -->
+    <div class="modal fade" id="fruitModal" tabindex="-1" aria-labelledby="fruitModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content rounded-4 border-0 shadow-lg">
+                <div class="modal-header border-bottom-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4 pt-2" id="modalContent">
+                    <!-- Contenido dinámico -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         G. PIE DE PÁGINA / FOOTER
+         ========================================== -->
+    <footer class="footer-dark pt-5 pb-4">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary-subtle">
+                <!-- Columna 1 -->
+                <div class="col-md-4">
+                    <a href="#inicio" class="d-flex align-items-center gap-2 mb-3">
+                        <span class="brand-logo-box" style="width: 34px; height: 34px; font-size: 1rem;">🍎</span>
+                        <span class="h5 text-white fw-bold mb-0">FrutiPedia</span>
+                    </a>
+                    <p class="small mb-0">
+                        Plataforma educativa dedicada a la divulgación de las propiedades nutricionales, aporte proteico y métodos de reproducción vegetal de las frutas.
+                    </p>
+                </div>
+
+                <!-- Columna 2 -->
+                <div class="col-6 col-md-2">
+                    <h3 class="h6 text-white text-uppercase fw-bold mb-3">Mapa del Sitio</h3>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#catalogo">Catálogo Completo</a></li>
+                        <li><a href="#beneficios">Beneficios</a></li>
+                        <li><a href="#testimonios">Opiniones</a></li>
+                        <li><a href="#contacto">Boletín</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3 -->
+                <div class="col-6 col-md-3">
+                    <h3 class="h6 text-white text-uppercase fw-bold mb-3">Enlaces Legales</h3>
+                    <ul class="list-unstyled small d-grid gap-2">
+                        <li><a href="#" onclick="alert('Aviso Legal: Toda la información nutricional presentada se ofrece con fines educativos.'); return false;">Aviso Legal</a></li>
+                        <li><a href="#" onclick="alert('Política de Privacidad: Sus datos están protegidos y no serán compartidos.'); return false;">Política de Privacidad</a></li>
+                        <li><a href="#" onclick="alert('Términos de Uso: Uso libre para fines informativos y escolares.'); return false;">Términos de Servicio</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 4 -->
+                <div class="col-md-3">
+                    <h3 class="h6 text-white text-uppercase fw-bold mb-3">Contacto & Redes</h3>
+                    <p class="small mb-1">📍 AV. Frutas</p>
+                    <p class="small mb-3">✉️ contacto@frutipedia.org</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" aria-label="Web" class="social-circle text-white">🌐</a>
+                        <a href="#" aria-label="Instagram" class="social-circle text-white">📸</a>
+                        <a href="#" aria-label="Twitter" class="social-circle text-white">🐦</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 d-flex flex-column flex-sm-row justify-content-between align-items-center small">
+                <p class="mb-1 mb-sm-0">© 2026 FrutiPedia. Todos los derechos reservados.</p>
+                <p class="mb-0">Diseñado con Bootstrap 5 y Arquitectura Web Semántica.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ==========================================
+         LÓGICA JAVASCRIPT
+         ========================================== -->
+    <script>
+        const fruitsData = [
+            {
+                id: 'aguacate',
+                name: 'Aguacate (Palta)',
+                icon: '🥑',
+                categories: ['alta-proteina'],
+                origin: 'Mesoamérica (México y Guatemala).',
+                characteristics: 'Textura cremosa, sabor suave acortezado con matices a nuez. De piel rugosa verde a oscura.',
+                protein: '2.0 g por cada 100g (Una de las frutas con mayor densidad proteica y grasas saludables).',
+                nutrition: { calories: 160, carbs: '8.5g', fiber: '6.7g', fats: '15g' },
+                recommendation: 'Recomendado para deportistas, dietas keto y etapas de crecimiento por su aporte de omega-3 y aminoácidos.',
+                planting: [
+                    'Lava la semilla (hueso) del aguacate.',
+                    'Inserta 3 palillos de dientes en los costados para suspenderla en un vaso con agua (la base sumergida).',
+                    'Coloca en un lugar cálido con luz solar indirecta hasta que germine la raíz (3 a 6 semanas).',
+                    'Traspasa a una maceta con tierra rica en sustrato cuando el tallo mida unos 15 cm.'
+                ]
+            },
+            {
+                id: 'guayaba',
+                name: 'Guayaba',
+                icon: '🍐',
+                categories: ['alta-proteina', 'citricos'],
+                origin: 'América Tropical y del Caribe.',
+                characteristics: 'Aroma dulce penetrante, piel verde amarillenta y pulpa rosada o blanca repleta de pequeñas semillas comestibles.',
+                protein: '2.6 g por cada 100g (La fruta con mayor cantidad de proteínas por ración).',
+                nutrition: { calories: 68, carbs: '14g', fiber: '5.4g', fats: '1g' },
+                recommendation: 'Ideal para reforzar el sistema inmunológico ya que posee 4 veces más Vitamina C que la naranja.',
+                planting: [
+                    'Extrae las semillas maduras y lávalas cuidadosamente.',
+                    'Remójalas en agua tibia durante 24 horas para ablandar la cubierta externa.',
+                    'Siémbralas a 1 cm de profundidad en semilleros con tierra húmeda a temperatura cálida.',
+                    'Germina en 2 a 4 semanas. Requiere bastante sol y riego moderado.'
+                ]
+            },
+            {
+                id: 'platano',
+                name: 'Plátano / Banano',
+                icon: '🍌',
+                categories: ['alta-proteina', 'facil-cultivo'],
+                origin: 'Sudeste Asiático.',
+                characteristics: 'Forma alargada y curva, cáscara amarilla fácil de pelar, pulpa firme y dulce.',
+                protein: '1.1 g por cada 100g.',
+                nutrition: { calories: 89, carbs: '22.8g', fiber: '2.6g', fats: '0.3g' },
+                recommendation: 'Recomendado antes y después del ejercicio físico por su fácil digestibilidad y potasio para evitar calambres.',
+                planting: [
+                    'No se reproduce por semillas comerciales, sino por hijuelos (brotes laterales de la planta madre).',
+                    'Separa un hijuelo de al menos 90 cm de alto con un corte limpio que incluya raíces.',
+                    'Plántalo en un suelo muy fértil, bien drenado y cálido.',
+                    'Requiere riego abundante y sol directo constante.'
+                ]
+            },
+            {
+                id: 'fresa',
+                name: 'Fresa / Frutilla',
+                icon: '🍓',
+                categories: ['facil-cultivo'],
+                origin: 'Europa y América.',
+                characteristics: 'Fruto rojo brillante, sabor agridulce, recubierto de aquenios (semillas exteriores).',
+                protein: '0.7 g por cada 100g.',
+                nutrition: { calories: 32, carbs: '7.7g', fiber: '2.0g', fats: '0.3g' },
+                recommendation: 'Excelente para personas que buscan controlar glucosa o bajar de peso por su bajo contenido calórico.',
+                planting: [
+                    'Extrae aquenios secos o compra un estolón (planta joven).',
+                    'Si usas semillas, colócalas sobre la superficie de tierra fina húmeda sin enterrar demasiado.',
+                    'Mantén la humedad constante con pulverizador.',
+                    'Ideal para macetas en balcones con 6 horas de luz solar.'
+                ]
+            },
+            {
+                id: 'arandano',
+                name: 'Arándano Azul',
+                icon: '🫐',
+                categories: ['facil-cultivo'],
+                origin: 'Norteamérica.',
+                characteristics: 'Pequeñas bayas esféricas color azul oscuro, sabor dulce con un toque ácido.',
+                protein: '0.7 g por cada 100g.',
+                nutrition: { calories: 57, carbs: '14.5g', fiber: '2.4g', fats: '0.3g' },
+                recommendation: 'Recomendado para mejorar la memoria, salud cardiovascular y prevención de infecciones urinarias.',
+                planting: [
+                    'Extrae semillas de frutos maduros y congélalas por 30 días (estratificación en frío).',
+                    'Siembra en sustrato con pH ácido (turba o pino).',
+                    'Mantén la tierra húmeda y colócalas en un espacio fresco pero iluminado.',
+                    'Tarda en germinar de 1 a 2 meses.'
+                ]
+            },
+            {
+                id: 'naranja',
+                name: 'Naranja',
+                icon: '🍊',
+                categories: ['citricos'],
+                origin: 'Sureste de Asia (China e India).',
+                characteristics: 'Cítrico esférico de cáscara gruesa porosa y gajos jugosos ricos en ácido cítrico.',
+                protein: '0.9 g por cada 100g.',
+                nutrition: { calories: 47, carbs: '11.8g', fiber: '2.4g', fats: '0.1g' },
+                recommendation: 'Esencial en la época de invierno para prevenir resfriados y mejorar la absorción de hierro vegetal.',
+                planting: [
+                    'Lava bien las semillas frescas recién extraídas de la fruta.',
+                    'Pélales la delgada capa exterior con cuidado para acelerar la germinación.',
+                    'Colócalas en papel húmedo dentro de una bolsa sellada por 10 días.',
+                    'Cuando salga la pequeña radícula, trasborda a maceta con sustrato.'
+                ]
+            }
+        ];
+
+        function renderFruits(items) {
+            const grid = document.getElementById('fruitsGrid');
+            grid.innerHTML = '';
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-12 text-center py-5 text-muted">No se encontraron frutas con los criterios de búsqueda.</div>`;
+                return;
+            }
+
+            items.forEach(fruit => {
+                const col = document.createElement('div');
+                col.className = 'col-md-6 col-lg-4';
+                col.innerHTML = `
+                    <article class="card fruit-card h-100 bg-white p-4 shadow-sm">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fruit-icon-box">${fruit.icon}</span>
+                            <span class="badge rounded-pill protein-pill px-3 py-2">
+                                💪 ${fruit.protein.split(' ')[0]}g Proteína
+                            </span>
+                        </div>
+                        <h3 class="h5 fw-bold text-dark mb-1">${fruit.name}</h3>
+                        <p class="small text-muted mb-2">📍 Origen: ${fruit.origin}</p>
+                        <p class="small text-secondary flex-grow-1 mb-3">${fruit.characteristics}</p>
+
+                        <div class="bg-light rounded-3 p-2 px-3 mb-3 d-flex justify-content-between small">
+                            <span><strong>Calorías:</strong> ${fruit.nutrition.calories} kcal</span>
+                            <span><strong>Fibra:</strong> ${fruit.nutrition.fiber}</span>
+                        </div>
+
+                        <button onclick="openModal('${fruit.id}')" class="btn btn-outline-success w-100 rounded-3 fw-semibold">
+                            Ver Ficha Completa y Cultivo →
+                        </button>
+                    </article>
+                `;
+                grid.appendChild(col);
+            });
+        }
+
+        function filterFruits() {
+            const query = document.getElementById('quickSearchInput').value.toLowerCase();
+            const filtered = fruitsData.filter(f =>
+                f.name.toLowerCase().includes(query) ||
+                f.characteristics.toLowerCase().includes(query) ||
+                f.protein.toLowerCase().includes(query)
+            );
+            renderFruits(filtered);
+        }
+
+        function filterCategory(cat, btnElement) {
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            if (cat === 'all') {
+                renderFruits(fruitsData);
+            } else {
+                const filtered = fruitsData.filter(f => f.categories.includes(cat));
+                renderFruits(filtered);
+            }
+        }
+
+        function openModal(id) {
+            const fruit = fruitsData.find(f => f.id === id);
+            if (!fruit) return;
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <div class="d-flex align-items-center gap-3 pb-3 mb-4 border-bottom">
+                    <span class="fruit-icon-box" style="width: 72px; height: 72px; font-size: 2.5rem;">${fruit.icon}</span>
+                    <div>
+                        <h2 class="h3 fw-bolder text-dark mb-0" id="fruitModalLabel">${fruit.name}</h2>
+                        <span class="text-success fw-semibold small">Ficha Botánica y Guía de Reproducción</span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <h3 class="h6 fw-bold text-dark">🌍 Origen e Historia</h3>
+                    <p class="small text-secondary mb-0">${fruit.origin}</p>
+                </div>
+
+                <div class="mb-3">
+                    <h3 class="h6 fw-bold text-dark">🔍 Características Botánicas</h3>
+                    <p class="small text-secondary mb-0">${fruit.characteristics}</p>
+                </div>
+
+                <div class="p-3 rounded-4 mb-3" style="background-color: #f0fdf4; border: 1px solid #bbf7d0;">
+                    <h3 class="h6 fw-bold text-success-emphasis mb-2">💪 Contenido Proteico y Macronutrientes</h3>
+                    <p class="small fw-semibold text-success mb-3">Aporte Proteico: ${fruit.protein}</p>
+                    <div class="row g-2 text-center small">
+                        <div class="col-3">
+                            <div class="bg-white p-2 rounded-3 shadow-sm">
+                                <span class="text-muted d-block">Calorías</span>
+                                <strong>${fruit.nutrition.calories} kcal</strong>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="bg-white p-2 rounded-3 shadow-sm">
+                                <span class="text-muted d-block">Carbos</span>
+                                <strong>${fruit.nutrition.carbs}</strong>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="bg-white p-2 rounded-3 shadow-sm">
+                                <span class="text-muted d-block">Fibra</span>
+                                <strong>${fruit.nutrition.fiber}</strong>
+                            </div>
+                        </div>
+                        <div class="col-3">
+                            <div class="bg-white p-2 rounded-3 shadow-sm">
+                                <span class="text-muted d-block">Grasas</span>
+                                <strong>${fruit.nutrition.fats}</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <h3 class="h6 fw-bold text-dark">🥗 Recomendación de Consumo</h3>
+                    <p class="small text-secondary mb-0">${fruit.recommendation}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h3 class="h6 fw-bold text-dark">🌱 Guía Paso a Paso para Plantarla en Casa</h3>
+                    <ol class="small text-secondary ps-3 mb-0 d-grid gap-1">
+                        ${fruit.planting.map(step => `<li>${step}</li>`).join('')}
+                    </ol>
+                </div>
+
+                <div class="text-end pt-3 border-top">
+                    <button type="button" class="btn btn-dark rounded-3 px-4" data-bs-dismiss="modal">Cerrar Ficha</button>
+                </div>
+            `;
+
+            const fruitModal = new bootstrap.Modal(document.getElementById('fruitModal'));
+            fruitModal.show();
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('formFeedback');
+            feedback.classList.remove('d-none');
+            e.target.reset();
+            setTimeout(() => {
+                feedback.classList.add('d-none');
+            }, 4000);
+        }
+
+        window.onload = function() {
+            renderFruits(fruitsData);
+        };
+    </script>
+</body>
+</html>
